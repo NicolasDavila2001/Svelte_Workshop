@@ -45,6 +45,8 @@
     carrito.reduce((suma, producto) => suma + producto.subtotal, 0),
   );
 
+  $inspect(totalCarrito);
+
   const menu = [
     "Pan integral",
     "Pan blanco",
@@ -54,6 +56,8 @@
   ];
   const favoritos = new SvelteSet();
 
+  $inspect(favoritos.size);
+
   function alternarFavorito(producto) {
     if (favoritos.has(producto)) favoritos.delete(producto);
     else favoritos.add(producto);
@@ -62,6 +66,8 @@
   const busqueda = new Subject();
   let teclasPresionadas = $state(0);
   let busquedasRealizadas = $state(0);
+
+  $inspect(teclasPresionadas, busquedasRealizadas);
 
   const resultados = busqueda.pipe(
     debounceTime(500),
