@@ -84,10 +84,57 @@
     teclasPresionadas++;
     busqueda.next(evento.target.value);
   }
+
+  const codigoEstadoProfundo = `let pedido = $state({
+  mesa: 4,
+  items: [{ nombre: "Pan", cantidad: 1 }],
+});
+
+$inspect(pedido);
+
+pedido.items.push({ nombre, cantidad: 1 });
+
+<button onclick={() => item.cantidad++}>+1</button>`;
+
+  const codigoClasesReactivas = `class Producto {
+  cantidad = $state(0);
+  subtotal = $derived(this.cantidad * this.precio);
+
+  agregar() {
+    this.cantidad++;
+  }
+}
+
+const totalCarrito = $derived(
+  carrito.reduce((suma, producto) => suma + producto.subtotal, 0),
+);`;
+
+  const codigoEstructurasReactivas = `import { SvelteSet } from "svelte/reactivity";
+
+const favoritos = new SvelteSet();
+
+favoritos.add(producto);
+favoritos.delete(producto);
+
+<p>Favoritos {favoritos.size}</p>`;
+
+  const codigoStoresRxjs = `const busqueda = new Subject();
+
+const resultados = busqueda.pipe(
+  debounceTime(500),
+  distinctUntilChanged(),
+  map((texto) => menu.filter((p) => p.includes(texto))),
+);
+
+busqueda.next(evento.target.value);
+
+{#each $resultados ?? [] as producto}
+  <li>{producto}</li>
+{/each}`;
 </script>
 
 <div class="lab-grid">
-  <div class="panel">
+  <div class="panel con-codigo">
     <div class="panel-heading">
       <span class="square orange"></span> 1. Estado profundo
       <small>$state · $inspect</small>
@@ -108,9 +155,10 @@
       </ul>
       <button class="primary" onclick={agregarItem}>Agregar producto</button>
     </div>
+    <pre class="codigo"><code>{codigoEstadoProfundo}</code></pre>
   </div>
 
-  <div class="panel">
+  <div class="panel con-codigo">
     <div class="panel-heading">
       <span class="square green"></span> 2. Clases reactivas
       <small>class + $state + $derived</small>
@@ -139,9 +187,10 @@
       </ul>
       <p class="total">Total <strong>{pesos(totalCarrito)}</strong></p>
     </div>
+    <pre class="codigo"><code>{codigoClasesReactivas}</code></pre>
   </div>
 
-  <div class="panel">
+  <div class="panel con-codigo">
     <div class="panel-heading">
       <span class="square orange"></span> 3. Estructuras reactivas
       <small>svelte/reactivity</small>
@@ -165,9 +214,10 @@
       </div>
       <p class="total">Favoritos <strong>{favoritos.size}</strong></p>
     </div>
+    <pre class="codigo"><code>{codigoEstructurasReactivas}</code></pre>
   </div>
 
-  <div class="panel">
+  <div class="panel con-codigo">
     <div class="panel-heading">
       <span class="square green"></span> 4. Stores con RxJS
       <small class="live">EN VIVO</small>
@@ -193,6 +243,7 @@
         {/each}
       </ul>
     </div>
+    <pre class="codigo"><code>{codigoStoresRxjs}</code></pre>
   </div>
 </div>
 
@@ -281,5 +332,22 @@
 
   input[type="text"] {
     margin-bottom: 0;
+  }
+
+  .con-codigo {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .codigo {
+    flex: 1;
+    margin: 0;
+    padding: 16px 23px;
+    border-top: 1px solid var(--borde);
+    background: var(--superficie-suave);
+    font-size: 12.5px;
+    line-height: 1.65;
+    white-space: pre;
+    overflow-x: auto;
   }
 </style>
