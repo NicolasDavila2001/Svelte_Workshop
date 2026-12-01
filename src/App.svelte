@@ -50,6 +50,8 @@
       {#if activo === 0}
         <ReactividadDemo />
       {:else if activo === 1}
+        <ReactividadAvanzadaDemo />
+      {:else if activo === 2}
         <ErroresDemo />
       {:else}
         <BloquePendiente {activo} />
