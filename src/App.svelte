@@ -7,6 +7,7 @@
   import BloquePendiente from "./lib/components/BloquePendiente.svelte";
   import ReactividadDemo from "./lib/demos/ReactividadDemo.svelte";
   import ErroresDemo from "./lib/demos/ErroresDemo.svelte";
+  import ReactividadAvanzadaDemo from "./lib/demos/ReactividadAvanzadaDemo.svelte";
 
   let activo = $state(0);
   let explorados = $state([]);
