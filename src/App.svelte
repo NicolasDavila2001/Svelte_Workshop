@@ -8,6 +8,7 @@
   import ReactividadDemo from "./lib/demos/ReactividadDemo.svelte";
   import ErroresDemo from "./lib/demos/ErroresDemo.svelte";
   import ReactividadAvanzadaDemo from "./lib/demos/ReactividadAvanzadaDemo.svelte";
+  import SvelteKitBasicoDemo from "./lib/demos/SvelteKitBasicoDemo.svelte";
 
   let activo = $state(0);
   let explorados = $state([]);
@@ -54,6 +55,8 @@
         <ReactividadAvanzadaDemo />
       {:else if activo === 2}
         <ErroresDemo />
+      {:else if activo === 3}
+        <SvelteKitBasicoDemo />
       {:else}
         <BloquePendiente {activo} />
       {/if}

@@ -7,8 +7,8 @@
   <div class="eyebrow">ESPACIO PARA EL EQUIPO</div>
   <h3>La próxima demo la construyen ustedes.</h3>
   <p>
-    Este bloque está listo para integrar su parte del tutorial.<br />Las demos
-    de SvelteKit todavía no están implementadas.
+    Este bloque está listo para integrar su parte del tutorial.<br />La demo
+    de este bloque todavía no está implementada.
   </p>
   <div class="challenge">
     <strong>Reto sugerido</strong><span>
