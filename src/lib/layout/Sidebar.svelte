@@ -15,16 +15,16 @@
         aria-current={activo === i ? "step" : undefined}
       >
         <span class="nav-icon">
-          {explorados.includes(i) ? "✓" : ["{ }", "◇", "▤", "⌘"][i]}
+          {explorados.includes(i) ? "✓" : ["{ }", "≋", "◇", "▤", "⌘"][i]}
         </span><span>{item.nombre}<small>{item.subtitulo}</small></span>
       </button>
     {/each}
   </nav>
   <div class="sidebar-bottom">
     <div class="progress-label">
-      <span>Tu recorrido</span><strong>{explorados.length}/4</strong>
+      <span>Tu recorrido</span><strong>{explorados.length}/{temas.length}</strong>
     </div>
-    <progress value={explorados.length} max="4" aria-label="Bloques explorados"
+    <progress value={explorados.length} max={temas.length} aria-label="Bloques explorados"
     ></progress>
     <p>Prueba. Rompe. Aprende.</p>
     <a href="https://svelte.dev/tutorial" target="_blank" rel="noreferrer">

@@ -11,6 +11,17 @@ export const temas = [
     ],
   },
   {
+    nombre: "Reactividad avanzada",
+    subtitulo: "Más allá de $state",
+    descripcion: "Modifica datos internos, clases y colecciones. Todo responde solo.",
+    conceptos: [
+      "Estado profundo",
+      "Clases reactivas",
+      "SvelteSet y SvelteMap",
+      "Stores con RxJS",
+    ],
+  },
+  {
     nombre: "Svelte avanzado",
     subtitulo: "Más posibilidades",
     descripcion: "Aísla un error y recupera solo la parte que falló.",

@@ -7,7 +7,7 @@
     /> cómo funciona. Elige un tema y empieza a experimentar.
   </p>
   <div class="features">
-    <span>✓ 4 bloques para explorar</span><span>✓ Ejemplos en vivo</span><span>
+    <span>✓ 5 bloques para explorar</span><span>✓ Ejemplos en vivo</span><span>
       ✓ A tu ritmo
     </span>
   </div>
