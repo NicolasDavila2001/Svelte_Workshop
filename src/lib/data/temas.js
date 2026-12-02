@@ -91,9 +91,9 @@ export const temas = [
       "Errores y redirecciones",
     ],
     reto: {
-      titulo: "Tu turno: prueba la redirección.",
+      titulo: "Tu turno: entra sin permiso.",
       descripcion:
-        "Borra la cookie de nombre y abre /cafeteria/cuenta. Comprueba la redirección 303 en la pestaña Red del navegador.",
+        "Borra las cookies y abre /cuenta. ¿A qué ruta te manda SvelteKit y con qué código de estado?",
     },
   },
   {

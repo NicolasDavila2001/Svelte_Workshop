@@ -29,9 +29,12 @@
       <p><strong>Qué observar en {vista.ruta}:</strong> {vista.observa}</p>
     </div>
     <p class="aviso">
-      Esta cafetería ejecuta SvelteKit: los enlaces, formularios y cookies usan
-      el servidor real. Puedes abrirla en otra pestaña y probarla también sin
-      JavaScript.
+      Simulación: este navegador imita a SvelteKit para que veas cada paso, que
+      en una app real ocurre sin verse. Aquí cada navegación es una petición
+      completa al servidor, como al recargar. El código del panel «Proyecto
+      SvelteKit» es el de una app SvelteKit 3 real. ¿Quieres ver una cafetería
+      parecida funcionando de verdad? Ábrela en
+      <a href="/cafeteria" target="_blank">/cafeteria ↗</a>.
     </p>
   </div>
 </div>
@@ -115,5 +118,11 @@
     font-size: 12px;
     line-height: 1.6;
     color: var(--texto-suave);
+  }
+
+  .aviso a {
+    color: var(--acento-texto);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 </style>

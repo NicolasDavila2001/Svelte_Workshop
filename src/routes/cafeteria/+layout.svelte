@@ -1,6 +1,5 @@
 <script>
   import { page } from "$app/state";
-  import { beforeNavigate } from "$app/navigation";
   import { enhance } from "$app/forms";
   import "#lib/cafeteria/cafeteria.css";
 
@@ -11,43 +10,7 @@
     { href: "/cafeteria/pedido", texto: "Pedido" },
     { href: "/cafeteria/cuenta", texto: "Cuenta" },
   ];
-
-  function informar(datos) {
-    if (window.parent !== window) {
-      window.parent.postMessage(
-        { tipo: "cafeteria-real", ...datos },
-        window.location.origin,
-      );
-    }
-  }
-
-  beforeNavigate(({ to }) => {
-    if (to) informar({ fase: "navegacion", destino: to.url.pathname });
-  });
-
-  function informarEstado() {
-    informar({
-      fase: "pagina",
-      ruta: page.url.pathname,
-      status: page.status,
-      nombre: data.nombre,
-      pedido: Boolean(page.form?.exito),
-    });
-  }
-
-  $effect(informarEstado);
-
-  function recibirSolicitud(evento) {
-    if (
-      evento.origin === window.location.origin &&
-      evento.source === window.parent &&
-      evento.data?.tipo === "cafeteria:solicitar-estado"
-    )
-      informarEstado();
-  }
 </script>
-
-<svelte:window onmessage={recibirSolicitud} />
 
 <div class="cafeteria-app">
   <div class="cafeteria-barra">
