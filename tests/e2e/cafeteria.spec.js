@@ -8,9 +8,8 @@ test("el laboratorio conserva las demos y el progreso al cambiar de ruta", async
   page.on("pageerror", (error) => errores.push(error.message));
   await page.goto("/");
   await expect(page).toHaveURL(/\/temas\/svelte-basico$/);
-  await page.getByLabel("¿A quién saludamos?").fill("Equipo");
-  await page.getByRole("button", { name: "Haz clic" }).click();
-  await expect(page.getByRole("button", { name: "Haz clic 1" })).toBeVisible();
+  await page.getByRole("button", { name: "Sumar 1", exact: true }).click();
+  await expect(page.locator(".numero-grande").first()).toHaveText("1");
   await page.getByRole("button", { name: "Marcar como explorado" }).click();
   await page
     .getByRole("navigation")
@@ -36,6 +35,47 @@ test("el laboratorio conserva las demos y el progreso al cambiar de ruta", async
     page.getByRole("button", { name: "✓ Explorado", exact: true }),
   ).toBeVisible();
   expect(errores).toEqual([]);
+});
+
+test("los editores de Svelte básico aplican estado, cálculos y efectos", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.goto("/temas/svelte-basico");
+  const secciones = page.locator(".leccion");
+  await page
+    .locator("#codigo-state")
+    .fill("let contador = $state(10); let paso = $state(2); contador += paso;");
+  await secciones
+    .nth(0)
+    .getByRole("button", { name: "Aplicar código" })
+    .click();
+  await page.getByRole("button", { name: "Sumar 2", exact: true }).click();
+  await expect(page.locator(".numero-grande").first()).toHaveText("12");
+  await page
+    .locator("#codigo-derived")
+    .fill(
+      "let numeros = $state([2, 3]); let total = $derived(numeros.reduce((suma, numero) => suma * numero, 1));",
+    );
+  await secciones
+    .nth(1)
+    .getByRole("button", { name: "Aplicar código" })
+    .click();
+  await expect(page.locator(".suma")).toHaveText("2 × 3 = 6");
+  await page
+    .locator("#codigo-effect")
+    .fill(
+      "let intervalo = $state(200); $effect(() => { const id = setInterval(() => { tics += 2; }, intervalo); return () => clearInterval(id); });",
+    );
+  await secciones
+    .nth(2)
+    .getByRole("button", { name: "Aplicar código" })
+    .click();
+  await expect(secciones.nth(2).getByRole("status")).toContainText(
+    "Código aplicado",
+  );
+  await page.clock.runFor(400);
+  await expect(page.locator(".numero-grande").last()).toHaveText("4");
 });
 
 test("la cafetería del taller usa rutas reales y el visor muestra el código ejecutado", async ({

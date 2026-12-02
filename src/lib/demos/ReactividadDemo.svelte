@@ -62,20 +62,25 @@ $effect(() => {
     const pasoInicial = codigoState.match(/let paso\s*=\s*\$state\((\d+)\)/);
     const incremento = codigoState.match(/contador\s*\+=\s*(paso|\d+)\s*;?/);
     if (!inicial || !pasoInicial || !incremento) {
-      mensajeState = "Revisa el ejemplo: debe declarar contador y paso con $state y usar contador += paso (o un número).";
+      mensajeState =
+        "Revisa el ejemplo: debe declarar contador y paso con $state y usar contador += paso (o un número).";
       return;
     }
     contador = Number(inicial[1]);
     paso = Number(pasoInicial[1]);
     if (incremento[1] !== "paso") paso = Number(incremento[1]);
-    mensajeState = "¡Código aplicado! Prueba el botón para ver el estado cambiar.";
+    mensajeState =
+      "¡Código aplicado! Prueba el botón para ver el estado cambiar.";
   }
 
   function ejecutarDerived() {
-    const lista = codigoDerived.match(/let numeros\s*=\s*\$state\(\s*\[([\d\s,.-]*)\]\s*\)/);
+    const lista = codigoDerived.match(
+      /let numeros\s*=\s*\$state\(\s*\[([\d\s,.-]*)\]\s*\)/,
+    );
     const operacion = codigoDerived.match(/suma\s*([+*])\s*numero/);
     if (!lista || !operacion || !codigoDerived.includes("$derived")) {
-      mensajeDerived = "Este ejemplo admite una lista de números y una suma (+) o producto (*), calculados con $derived.";
+      mensajeDerived =
+        "Este ejemplo admite una lista de números y una suma (+) o producto (*), calculados con $derived.";
       return;
     }
     const valores = lista[1].split(",").map((valor) => Number(valor.trim()));
@@ -89,7 +94,9 @@ $effect(() => {
   }
 
   function ejecutarEffect() {
-    const frecuencia = codigoEffect.match(/let intervalo\s*=\s*\$state\((\d+)\)/);
+    const frecuencia = codigoEffect.match(
+      /let intervalo\s*=\s*\$state\((\d+)\)/,
+    );
     const incremento = codigoEffect.match(/tics\s*\+=\s*(\d+)\s*;?/);
     if (
       !frecuencia ||
@@ -98,7 +105,8 @@ $effect(() => {
       !codigoEffect.includes("setInterval") ||
       !codigoEffect.includes("clearInterval(id)")
     ) {
-      mensajeEffect = "El ejemplo necesita $effect, setInterval, tics += un número y clearInterval(id) para limpiar el temporizador.";
+      mensajeEffect =
+        "El ejemplo necesita $effect, setInterval, tics += un número y clearInterval(id) para limpiar el temporizador.";
       return;
     }
     const ms = Number(frecuencia[1]);
@@ -109,7 +117,8 @@ $effect(() => {
     intervalo = ms;
     incrementoTic = Number(incremento[1]);
     tics = 0;
-    mensajeEffect = "¡Código aplicado! El efecto reinició el temporizador con tu intervalo.";
+    mensajeEffect =
+      "¡Código aplicado! El efecto reinició el temporizador con tu intervalo.";
   }
 </script>
 
@@ -118,8 +127,8 @@ $effect(() => {
   <h2>Tres piezas, una interfaz que responde</h2>
   <p>
     Guarda los datos que cambian con <code>$state</code>, calcula valores con
-    <code>$derived</code> y reserva <code>$effect</code> para sincronizarte con
-    cosas externas, como un temporizador.
+    <code>$derived</code> y reserva <code>$effect</code> para sincronizarte con cosas
+    externas, como un temporizador.
   </p>
   <p class="ayuda-editor">
     Edita un ejemplo y pulsa <strong>Aplicar código</strong>. Este editor
@@ -155,7 +164,8 @@ $effect(() => {
     </div>
     <div class="editor">
       <label for="codigo-state">Edita el ejemplo y aplícalo</label>
-      <textarea id="codigo-state" bind:value={codigoState} spellcheck="false"></textarea>
+      <textarea id="codigo-state" bind:value={codigoState} spellcheck="false"
+      ></textarea>
       <button class="apply" onclick={ejecutarState}>Aplicar código</button>
       <p class="resultado-codigo" role="status">{mensajeState}</p>
     </div>
@@ -172,14 +182,22 @@ $effect(() => {
         que agregas un número, la suma se vuelve a calcular automáticamente.
       </p>
       <div class="demostracion">
-        <span class="eyebrow">SUMA REACTIVA</span>
-        <p class="suma">{numeros.join(" + ")} <span>=</span> <b>{total}</b></p>
+        <span class="eyebrow">
+          {operacionDerived === "+" ? "SUMA REACTIVA" : "PRODUCTO REACTIVO"}
+        </span>
+        <p class="suma">
+          {numeros.join(operacionDerived === "+" ? " + " : " × ")}
+          <span>=</span> <b>{total}</b>
+        </p>
         <button class="primary" onclick={agregarNumero}>Agregar número</button>
       </div>
     </div>
     <div class="editor">
       <label for="codigo-derived">Edita el ejemplo y aplícalo</label>
-      <textarea id="codigo-derived" bind:value={codigoDerived} spellcheck="false"></textarea>
+      <textarea
+        id="codigo-derived"
+        bind:value={codigoDerived}
+        spellcheck="false"></textarea>
       <button class="apply" onclick={ejecutarDerived}>Aplicar código</button>
       <p class="resultado-codigo" role="status">{mensajeDerived}</p>
     </div>
@@ -193,8 +211,8 @@ $effect(() => {
     <div class="contenido">
       <p class="explicacion">
         Un efecto sirve para sincronizar el estado con una API externa. Aquí
-        crea un temporizador; al cambiar el intervalo, limpia el anterior y
-        crea uno nuevo.
+        crea un temporizador; al cambiar el intervalo, limpia el anterior y crea
+        uno nuevo.
       </p>
       <div class="demostracion">
         <span class="eyebrow">TICS DEL TEMPORIZADOR</span>
@@ -221,7 +239,8 @@ $effect(() => {
     </div>
     <div class="editor">
       <label for="codigo-effect">Edita el ejemplo y aplícalo</label>
-      <textarea id="codigo-effect" bind:value={codigoEffect} spellcheck="false"></textarea>
+      <textarea id="codigo-effect" bind:value={codigoEffect} spellcheck="false"
+      ></textarea>
       <button class="apply" onclick={ejecutarEffect}>Aplicar código</button>
       <p class="resultado-codigo" role="status">{mensajeEffect}</p>
     </div>
@@ -295,10 +314,6 @@ $effect(() => {
     line-height: 1;
   }
 
-  .numero-grande small {
-    font-size: 17px;
-  }
-
   .acciones {
     display: flex;
     align-items: center;
@@ -335,17 +350,6 @@ $effect(() => {
     font-size: 12px;
   }
 
-  .codigo {
-    margin: 0;
-    padding: 16px 23px;
-    border-top: 1px solid var(--borde);
-    background: var(--superficie-suave);
-    font-size: 12px;
-    line-height: 1.65;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-
   .editor {
     padding: 16px 18px;
     border-top: 1px solid var(--borde);
@@ -369,7 +373,11 @@ $effect(() => {
     border-radius: 6px;
     background: var(--campo);
     color: var(--codigo);
-    font: 12px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace;
+    font:
+      12px/1.65 ui-monospace,
+      SFMono-Regular,
+      Consolas,
+      monospace;
     tab-size: 2;
   }
 
