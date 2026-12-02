@@ -8,6 +8,11 @@ test("el laboratorio conserva las demos y el progreso al cambiar de ruta", async
   page.on("pageerror", (error) => errores.push(error.message));
   await page.goto("/");
   await expect(page).toHaveURL(/\/temas\/svelte-basico$/);
+  await expect(page.locator("#tema")).toHaveText("Fundamentos");
+  await page
+    .getByRole("navigation")
+    .getByRole("link", { name: /Reactividad básica/ })
+    .click();
   await page.getByRole("button", { name: "Sumar 1", exact: true }).click();
   await expect(page.locator(".numero-grande").first()).toHaveText("1");
   await page.getByRole("button", { name: "Marcar como explorado" }).click();
@@ -29,7 +34,7 @@ test("el laboratorio conserva las demos y el progreso al cambiar de ruta", async
   await expect(page.locator("#tema")).toHaveText("Reactividad avanzada");
   await page
     .getByRole("navigation")
-    .getByRole("link", { name: /Svelte básico/ })
+    .getByRole("link", { name: /Reactividad básica/ })
     .click();
   await expect(
     page.getByRole("button", { name: "✓ Explorado", exact: true }),
@@ -37,11 +42,11 @@ test("el laboratorio conserva las demos y el progreso al cambiar de ruta", async
   expect(errores).toEqual([]);
 });
 
-test("los editores de Svelte básico aplican estado, cálculos y efectos", async ({
+test("los editores de Reactividad básica aplican estado, cálculos y efectos", async ({
   page,
 }) => {
   await page.clock.install();
-  await page.goto("/temas/svelte-basico");
+  await page.goto("/temas/reactividad-basica");
   const secciones = page.locator(".leccion");
   await page
     .locator("#codigo-state")
@@ -217,13 +222,13 @@ test("las respuestas HTTP son reales y las sesiones están aisladas", async ({
   }
 });
 
-test("los cinco bloques se muestran sin desbordamiento en móvil", async ({
+test("los seis bloques se muestran sin desbordamiento en móvil", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/temas/svelte-basico");
   const enlaces = page.getByRole("navigation").getByRole("link");
-  for (let indice = 0; indice < 5; indice++) {
+  for (let indice = 0; indice < 6; indice++) {
     await enlaces.nth(indice).click();
     await expect(page.locator("#tema")).toBeVisible();
     expect(

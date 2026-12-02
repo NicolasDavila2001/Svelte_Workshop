@@ -2,21 +2,40 @@ export const temas = [
   {
     id: "svelte-basico",
     icono: "{ }",
-    nombre: "Svelte básico",
-    subtitulo: "Los fundamentos",
-    descripcion: "Explora el estado, los valores derivados y los efectos.",
+    nombre: "Fundamentos",
+    subtitulo: "Conoce Svelte",
+    descripcion:
+      "Descubre qué es Svelte, cómo evolucionó y cuándo puede ser una buena opción.",
     conceptos: [
-      "Componentes y estilos",
+      "Qué es Svelte",
+      "Historia del proyecto",
+      "Svelte frente a otros frameworks",
+      "Ventajas y aspectos a considerar",
+      "Editor con vista previa",
+    ],
+    reto: {
+      titulo: "Tu turno: cambia el ejemplo.",
+      descripcion:
+        "En el editor del final, cambia el nombre o la acción del botón. Observa cómo la vista previa refleja tus cambios.",
+    },
+  },
+  {
+    id: "reactividad-basica",
+    icono: "↗",
+    nombre: "Reactividad básica",
+    subtitulo: "State, derived state y effects",
+    descripcion:
+      "Haz que la interfaz responda a cambios de estado, cálculos y efectos externos.",
+    conceptos: [
       "$state: estado reactivo",
       "$derived: cálculos reactivos",
       "$effect: sincronizar efectos externos",
-      "Props y eventos",
-      "Condicionales y listas",
+      "Limpieza de efectos",
     ],
     reto: {
       titulo: "Tu turno: experimenta con la reactividad.",
       descripcion:
-        "Cambia el paso del contador, agrega números y ajusta la velocidad del temporizador. ¿Qué valores guarda el estado y cuáles se calculan?",
+        "Cambia el paso del contador, modifica la lista y ajusta la velocidad del temporizador. ¿Qué valores se guardan y cuáles se calculan?",
     },
   },
   {
