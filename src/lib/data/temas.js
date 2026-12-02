@@ -4,17 +4,19 @@ export const temas = [
     icono: "{ }",
     nombre: "Svelte básico",
     subtitulo: "Los fundamentos",
-    descripcion: "Cambia el estado. Mira cómo responde la interfaz.",
+    descripcion: "Explora el estado, los valores derivados y los efectos.",
     conceptos: [
       "Componentes y estilos",
-      "Estado y reactividad",
+      "$state: estado reactivo",
+      "$derived: cálculos reactivos",
+      "$effect: sincronizar efectos externos",
       "Props y eventos",
       "Condicionales y listas",
     ],
     reto: {
-      titulo: "Tu turno: cambia las reglas.",
+      titulo: "Tu turno: experimenta con la reactividad.",
       descripcion:
-        "Prueba un incremento de 3. ¿Cuántos clics necesitas para llegar a 15?",
+        "Cambia el paso del contador, agrega números y ajusta la velocidad del temporizador. ¿Qué valores guarda el estado y cuáles se calculan?",
     },
   },
   {
