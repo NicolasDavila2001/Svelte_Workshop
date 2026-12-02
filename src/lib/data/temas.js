@@ -23,19 +23,21 @@ export const temas = [
     id: "reactividad-basica",
     icono: "↗",
     nombre: "Reactividad básica",
-    subtitulo: "State, derived state y effects",
+    subtitulo: "Las seis lecciones de reactividad",
     descripcion:
-      "Haz que la interfaz responda a cambios de estado, cálculos y efectos externos.",
+      "Explora todas las lecciones de reactividad del tutorial oficial de Svelte.",
     conceptos: [
       "$state: estado reactivo",
+      "Deep state: objetos y listas",
       "$derived: cálculos reactivos",
+      "Inspecting state: observar cambios",
       "$effect: sincronizar efectos externos",
-      "Limpieza de efectos",
+      "Universal reactivity: módulos .svelte.js",
     ],
     reto: {
-      titulo: "Tu turno: experimenta con la reactividad.",
+      titulo: "Tu turno: conecta las seis ideas.",
       descripcion:
-        "Cambia el paso del contador, modifica la lista y ajusta la velocidad del temporizador. ¿Qué valores se guardan y cuáles se calculan?",
+        "Modifica un objeto anidado, observa los registros en la consola y usa dos vistas del contador compartido. ¿Qué cambia dentro del componente y qué vive en el módulo?",
     },
   },
   {
@@ -59,6 +61,7 @@ export const temas = [
   },
   {
     id: "svelte-avanzado",
+    visible: false,
     icono: "◇",
     nombre: "Svelte avanzado",
     subtitulo: "Más posibilidades",
@@ -115,3 +118,5 @@ export const temas = [
     },
   },
 ];
+
+export const temasVisibles = temas.filter((tema) => tema.visible !== false);

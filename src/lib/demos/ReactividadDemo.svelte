@@ -1,7 +1,16 @@
 <script>
+  import ContadorModulo from "./reactividad/ContadorModulo.svelte";
+  import { contadorUniversal } from "./reactividad/estado-compartido.svelte.js";
+
   let contador = $state(0);
   let paso = $state(1);
+  let perfil = $state({
+    nombre: "Ana",
+    preferencias: { tema: "claro" },
+    etiquetas: ["svelte"],
+  });
   let numeros = $state([1, 2, 3, 4]);
+  let estadoInspeccionado = $state({ cambios: 0, eventos: [] });
   let intervalo = $state(1000);
   let tics = $state(0);
   let incrementoTic = $state(1);
@@ -37,11 +46,30 @@ function incrementar() {
   contador += paso;
 }`);
 
+  let codigoDeep = $state(`let perfil = $state({
+  nombre: "Ana",
+  preferencias: { tema: "claro" },
+  etiquetas: ["svelte"]
+});
+
+perfil.preferencias.tema = "oscuro";
+perfil.etiquetas.push("curso");`);
+
   let codigoDerived = $state(`let numeros = $state([1, 2, 3, 4]);
 
 let total = $derived(
   numeros.reduce((suma, numero) => suma + numero, 0)
 );`);
+
+  let codigoInspect = $state(`let estado = $state({ cambios: 0, eventos: [] });
+
+$inspect(estado);
+
+function registrarCambio() {
+  estado.cambios += 1;
+  estado.eventos.push("cambio");
+  console.log($state.snapshot(estado));
+}`);
 
   let codigoEffect = $state(`let intervalo = $state(1000);
 
@@ -53,9 +81,21 @@ $effect(() => {
   return () => clearInterval(id);
 });`);
 
+  let codigoUniversal = $state(`// estado-compartido.svelte.js
+export const contador = $state({ valor: 0 });
+
+// ContadorModulo.svelte
+import { contador } from "./estado-compartido.svelte.js";
+contador.valor += 1;`);
+
   let mensajeState = $state("");
+  let mensajeDeep = $state("");
   let mensajeDerived = $state("");
+  let mensajeInspect = $state("");
   let mensajeEffect = $state("");
+  let mensajeUniversal = $state("");
+
+  $inspect(estadoInspeccionado);
 
   function ejecutarState() {
     const inicial = codigoState.match(/let contador\s*=\s*\$state\((-?\d+)\)/);
@@ -71,6 +111,26 @@ $effect(() => {
     if (incremento[1] !== "paso") paso = Number(incremento[1]);
     mensajeState =
       "¡Código aplicado! Prueba el botón para ver el estado cambiar.";
+  }
+
+  function ejecutarDeep() {
+    const perfilInicial = codigoDeep.match(
+      /nombre:\s*"([^"]+)"[\s\S]*?tema:\s*"([^"]+)"[\s\S]*?etiquetas:\s*\[([^\]]*)\]/,
+    );
+    if (!perfilInicial || !codigoDeep.includes("$state({")) {
+      mensajeDeep =
+        'El ejemplo necesita un objeto $state con nombre, preferencias.tema y una lista etiquetas.';
+      return;
+    }
+    const etiquetas = [...perfilInicial[3].matchAll(/"([^"]+)"/g)].map(
+      (coincidencia) => coincidencia[1],
+    );
+    perfil = {
+      nombre: perfilInicial[1],
+      preferencias: { tema: perfilInicial[2] },
+      etiquetas,
+    };
+    mensajeDeep = "¡Estado profundo aplicado! Prueba a cambiar el tema y agregar una etiqueta.";
   }
 
   function ejecutarDerived() {
@@ -91,6 +151,24 @@ $effect(() => {
     numeros = valores;
     operacionDerived = operacion[1];
     mensajeDerived = `¡Código aplicado! $derived calculó el ${operacion[1] === "+" ? "total" : "producto"} desde la lista.`;
+  }
+
+  function registrarCambio() {
+    estadoInspeccionado.cambios += 1;
+    estadoInspeccionado.eventos.push(`Cambio ${estadoInspeccionado.cambios}`);
+    console.log($state.snapshot(estadoInspeccionado));
+  }
+
+  function ejecutarInspect() {
+    const cambios = codigoInspect.match(/cambios:\s*(\d+)/);
+    if (!cambios || !codigoInspect.includes("$inspect(") || !codigoInspect.includes("$state.snapshot(")) {
+      mensajeInspect =
+        "Conserva $inspect(estado) y $state.snapshot(estado) para observar los cambios y registrar una copia del estado.";
+      return;
+    }
+    estadoInspeccionado = { cambios: Number(cambios[1]), eventos: [] };
+    mensajeInspect =
+      "Código aplicado. En modo desarrollo, abre la consola para ver $inspect y el snapshot.";
   }
 
   function ejecutarEffect() {
@@ -120,15 +198,26 @@ $effect(() => {
     mensajeEffect =
       "¡Código aplicado! El efecto reinició el temporizador con tu intervalo.";
   }
+
+  function ejecutarUniversal() {
+    const inicial = codigoUniversal.match(/valor:\s*(\d+)/);
+    if (!inicial || !codigoUniversal.includes("$state({")) {
+      mensajeUniversal =
+        "El módulo debe exportar un objeto con $state, por ejemplo { valor: 0 }.";
+      return;
+    }
+    contadorUniversal.valor = Number(inicial[1]);
+    mensajeUniversal =
+      "Valor aplicado. Las dos instancias del componente comparten este mismo estado.";
+  }
 </script>
 
 <div class="intro panel">
   <div class="eyebrow">REACTIVIDAD EN SVELTE 5</div>
-  <h2>Tres piezas, una interfaz que responde</h2>
+  <h2>Seis lecciones de reactividad</h2>
   <p>
-    Guarda los datos que cambian con <code>$state</code>, calcula valores con
-    <code>$derived</code> y reserva <code>$effect</code> para sincronizarte con cosas
-    externas, como un temporizador.
+    Recorre las seis lecciones oficiales: estado, estado profundo, valores
+    derivados, inspección, efectos y reactividad compartida desde módulos.
   </p>
   <p class="ayuda-editor">
     Edita un ejemplo y pulsa <strong>Aplicar código</strong>. Este editor
@@ -173,7 +262,52 @@ $effect(() => {
 
   <section class="panel leccion">
     <div class="panel-heading">
-      <span class="square green"></span> 2. Estado derivado
+      <span class="square green"></span> 2. Estado profundo
+      <small>$state · objetos y listas</small>
+    </div>
+    <div class="contenido">
+      <p class="explicacion">
+        Si guardas un objeto o una lista con <code>$state</code>, Svelte también
+        detecta cambios en sus partes internas. Prueba modificar una propiedad
+        anidada y agregar un elemento.
+      </p>
+      <div class="demostracion">
+        <span class="eyebrow">PERFIL REACTIVO</span>
+        <p class="dato-profundo"><b>{perfil.nombre}</b> · tema {perfil.preferencias.tema}</p>
+        <div class="etiquetas">
+          {#each perfil.etiquetas as etiqueta, indice (`${etiqueta}-${indice}`)}
+            <span>{etiqueta}</span>
+          {/each}
+        </div>
+        <div class="acciones">
+          <button
+            class="primary"
+            onclick={() =>
+              (perfil.preferencias.tema =
+                perfil.preferencias.tema === "claro" ? "oscuro" : "claro")}
+          >
+            Cambiar tema
+          </button>
+          <button
+            class="secondary"
+            onclick={() => perfil.etiquetas.push(`tema-${perfil.etiquetas.length + 1}`)}
+          >
+            Agregar etiqueta
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="editor">
+      <label for="codigo-deep">Edita el objeto y aplícalo</label>
+      <textarea id="codigo-deep" bind:value={codigoDeep} spellcheck="false"></textarea>
+      <button class="apply" onclick={ejecutarDeep}>Aplicar código</button>
+      <p class="resultado-codigo" role="status">{mensajeDeep}</p>
+    </div>
+  </section>
+
+  <section class="panel leccion">
+    <div class="panel-heading">
+      <span class="square green"></span> 3. Estado derivado
       <small>$derived</small>
     </div>
     <div class="contenido">
@@ -205,7 +339,44 @@ $effect(() => {
 
   <section class="panel leccion">
     <div class="panel-heading">
-      <span class="square orange"></span> 3. Efectos
+      <span class="square orange"></span> 4. Inspeccionar estado
+      <small>$inspect · $state.snapshot</small>
+    </div>
+    <div class="contenido">
+      <p class="explicacion">
+        <code>$inspect</code> registra automáticamente el estado cuando cambia.
+        El snapshot crea una copia segura para mostrar en la consola, en vez de
+        imprimir directamente un proxy reactivo.
+      </p>
+      <div class="demostracion">
+        <span class="eyebrow">CAMBIOS OBSERVADOS</span>
+        <strong class="numero-grande">{estadoInspeccionado.cambios}</strong>
+        <ul class="eventos-inspeccion">
+          {#each estadoInspeccionado.eventos.slice(-3) as evento, indice (`${evento}-${indice}`)}
+            <li>{evento}</li>
+          {:else}
+            <li>Haz clic para generar el primer cambio.</li>
+          {/each}
+        </ul>
+        <button class="primary" onclick={registrarCambio}>Registrar cambio</button>
+      </div>
+      <p class="nota">
+        Abre la consola del navegador mientras usas <code>npm run dev</code>.
+        <code>$inspect</code> se elimina de la compilación de producción; el
+        snapshot explícito se sigue imprimiendo.
+      </p>
+    </div>
+    <div class="editor">
+      <label for="codigo-inspect">Edita el ejemplo y aplícalo</label>
+      <textarea id="codigo-inspect" bind:value={codigoInspect} spellcheck="false"></textarea>
+      <button class="apply" onclick={ejecutarInspect}>Aplicar código</button>
+      <p class="resultado-codigo" role="status">{mensajeInspect}</p>
+    </div>
+  </section>
+
+  <section class="panel leccion">
+    <div class="panel-heading">
+      <span class="square orange"></span> 5. Efectos
       <small>$effect</small>
     </div>
     <div class="contenido">
@@ -243,6 +414,35 @@ $effect(() => {
       ></textarea>
       <button class="apply" onclick={ejecutarEffect}>Aplicar código</button>
       <p class="resultado-codigo" role="status">{mensajeEffect}</p>
+    </div>
+  </section>
+
+  <section class="panel leccion">
+    <div class="panel-heading">
+      <span class="square green"></span> 6. Reactividad universal
+      <small>.svelte.js</small>
+    </div>
+    <div class="contenido">
+      <p class="explicacion">
+        Los runes también funcionan en módulos <code>.svelte.js</code>. Dos
+        componentes importan el mismo objeto y reaccionan al cambio que haga
+        cualquiera de ellos.
+      </p>
+      <div class="vistas-compartidas">
+        <ContadorModulo nombre="Vista A" />
+        <ContadorModulo nombre="Vista B" />
+      </div>
+      <p class="nota">
+        Este ejemplo solo cambia el contador desde el navegador. En una app con
+        renderizado de servidor, evita guardar datos personales de cada persona
+        en un objeto global de módulo.
+      </p>
+    </div>
+    <div class="editor">
+      <label for="codigo-universal">Edita el valor inicial y aplícalo</label>
+      <textarea id="codigo-universal" bind:value={codigoUniversal} spellcheck="false"></textarea>
+      <button class="apply" onclick={ejecutarUniversal}>Aplicar código</button>
+      <p class="resultado-codigo" role="status">{mensajeUniversal}</p>
     </div>
   </section>
 </div>
@@ -338,6 +538,47 @@ $effect(() => {
   .suma span,
   .suma b {
     color: var(--verde);
+  }
+
+  .dato-profundo {
+    margin: 0;
+    color: var(--texto-medio);
+    font-size: 14px;
+  }
+
+  .etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .etiquetas span {
+    padding: 5px 8px;
+    border: 1px solid var(--verde-borde);
+    border-radius: 12px;
+    background: var(--verde-tenue);
+    color: var(--verde);
+    font-size: 11px;
+  }
+
+  .eventos-inspeccion {
+    min-height: 44px;
+    margin: 0;
+    padding-left: 18px;
+    color: var(--texto-medio);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .vistas-compartidas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    background: var(--superficie-suave);
   }
 
   .ayuda {

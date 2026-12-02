@@ -14,7 +14,7 @@ npm run dev
 En esta copia, `./iniciar-local.cmd` usa Node portable de `.tools/node` y abre el servidor en http://127.0.0.1:5173. También existe `iniciar-local.ps1` si la política de PowerShell permite scripts. Ninguno cambia la configuración de Windows. Las herramientas, la caché y los navegadores de pruebas permanecen dentro de la carpeta del proyecto. No hay instalaciones globales.
 
 - `/` redirige al primer tema.
-- `/temas/svelte-basico` (Fundamentos), `/temas/reactividad-basica`, `/temas/reactividad-avanzada`, `/temas/svelte-avanzado`, `/temas/sveltekit-basico` y `/temas/sveltekit-avanzado` son rutas del laboratorio.
+- `/temas/svelte-basico` (Fundamentos), `/temas/reactividad-basica`, `/temas/reactividad-avanzada`, `/temas/svelte-avanzado` (oculto del menú), `/temas/sveltekit-basico` y `/temas/sveltekit-avanzado` son rutas del laboratorio.
 - `/cafeteria` abre la aplicación real de la demo en una página independiente.
 - El bloque SvelteKit básico incrusta esa misma aplicación en un iframe. La navegación dentro del iframe ejecuta las mismas rutas y acciones que la página independiente.
 
@@ -86,7 +86,7 @@ npm run test:install-browsers
 npm run test:e2e
 ```
 
-Las pruebas unitarias verifican la validación y la carga de productos. Playwright prueba la compilación de producción: demos del equipo, historial, progreso, iframe, rutas, cookies, respuestas 303/400/404, aislamiento entre sesiones y formularios con y sin JavaScript. También comprueba los seis bloques en móvil. El navegador de pruebas se instala en `.tools/browsers`.
+Las pruebas unitarias verifican la validación y la carga de productos. Playwright prueba la compilación de producción: demos del equipo, historial, progreso, iframe, rutas, cookies, respuestas 303/400/404, aislamiento entre sesiones y formularios con y sin JavaScript. También comprueba los cinco bloques visibles en móvil. El navegador de pruebas se instala en `.tools/browsers`.
 
 El taller avanzado añade pruebas de hooks y errores, parámetros opcionales/rest y matchers, grupos y salida de layouts, HTML SSR/CSR, prerender y barra final, reutilización de precargas, invalidación selectiva, aislamiento de revisiones y progreso, y separación de entorno público/privado. Las seis estaciones se comprueban también a 390 px.
 

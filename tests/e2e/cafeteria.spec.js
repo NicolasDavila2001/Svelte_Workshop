@@ -22,10 +22,10 @@ test("el laboratorio conserva las demos y el progreso al cambiar de ruta", async
     .click();
   await page.getByLabel("Buscar un producto").fill("fresas");
   await expect(page.locator(".lista").last()).toContainText("Fresas");
-  await page
-    .getByRole("navigation")
-    .getByRole("link", { name: /Svelte avanzado/ })
-    .click();
+  await expect(
+    page.getByRole("navigation").getByRole("link", { name: /Svelte avanzado/ }),
+  ).toHaveCount(0);
+  await page.goto("/temas/svelte-avanzado");
   await page.getByRole("button", { name: "Provocar un fallo" }).click();
   await expect(page.getByRole("alert")).toBeVisible();
   await page.getByRole("button", { name: "Recuperar componente" }).click();
@@ -63,7 +63,7 @@ test("los editores de Reactividad básica aplican estado, cálculos y efectos", 
       "let numeros = $state([2, 3]); let total = $derived(numeros.reduce((suma, numero) => suma * numero, 1));",
     );
   await secciones
-    .nth(1)
+    .nth(2)
     .getByRole("button", { name: "Aplicar código" })
     .click();
   await expect(page.locator(".suma")).toHaveText("2 × 3 = 6");
@@ -73,10 +73,10 @@ test("los editores de Reactividad básica aplican estado, cálculos y efectos", 
       "let intervalo = $state(200); $effect(() => { const id = setInterval(() => { tics += 2; }, intervalo); return () => clearInterval(id); });",
     );
   await secciones
-    .nth(2)
+    .nth(4)
     .getByRole("button", { name: "Aplicar código" })
     .click();
-  await expect(secciones.nth(2).getByRole("status")).toContainText(
+  await expect(secciones.nth(4).getByRole("status")).toContainText(
     "Código aplicado",
   );
   await page.clock.runFor(400);
@@ -222,13 +222,13 @@ test("las respuestas HTTP son reales y las sesiones están aisladas", async ({
   }
 });
 
-test("los seis bloques se muestran sin desbordamiento en móvil", async ({
+test("los cinco bloques visibles se muestran sin desbordamiento en móvil", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/temas/svelte-basico");
   const enlaces = page.getByRole("navigation").getByRole("link");
-  for (let indice = 0; indice < 6; indice++) {
+  for (let indice = 0; indice < 5; indice++) {
     await enlaces.nth(indice).click();
     await expect(page.locator("#tema")).toBeVisible();
     expect(

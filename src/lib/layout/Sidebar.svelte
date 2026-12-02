@@ -1,5 +1,8 @@
 <script>
   let { temas, activo, explorados } = $props();
+  const exploradosVisibles = $derived(
+    temas.filter((tema) => explorados.includes(tema.id)).length,
+  );
 </script>
 
 <aside>
@@ -24,11 +27,11 @@
   <div class="sidebar-bottom">
     <div class="progress-label">
       <span>Tu recorrido</span><strong>
-        {explorados.length}/{temas.length}
+        {exploradosVisibles}/{temas.length}
       </strong>
     </div>
     <progress
-      value={explorados.length}
+      value={exploradosVisibles}
       max={temas.length}
       aria-label="Bloques explorados"
     ></progress>
