@@ -7,7 +7,8 @@
 
 <aside>
   <a class="brand" href="/temas/svelte-basico">
-    <b class="logo">S</b> svelte<span>lab</span><em>.</em>
+    <img class="logo" src="/sveltelogo.png" alt="Logo de SvelteLab">
+    svelte<span>lab</span><em>.</em>
   </a>
   <p class="nav-label">TALLER INTERACTIVO</p>
   <nav aria-label="Temario del tutorial">

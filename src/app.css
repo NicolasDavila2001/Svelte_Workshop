@@ -89,16 +89,12 @@ aside {
   padding: 0 10px;
 }
 .logo {
-  display: grid;
-  place-items: center;
-  background: var(--acento);
-  color: white;
-  border-radius: 11px;
-  width: 35px;
-  height: 39px;
+  display: block;
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
   margin-right: 11px;
-  font-style: italic;
-  transform: rotate(-8deg);
+  flex-shrink: 0;
 }
 .brand > span {
   font-weight: 400;

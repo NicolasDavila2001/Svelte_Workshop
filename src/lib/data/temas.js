@@ -1,24 +1,28 @@
 export const temas = [
-  {
-    id: "svelte-basico",
-    icono: "{ }",
-    nombre: "Fundamentos",
-    subtitulo: "Conoce Svelte",
+{
+  id: "svelte-basico",
+  icono: "{ }",
+  nombre: "Fundamentos",
+  subtitulo: "Conoce y programa con Svelte",
+  descripcion:
+    "Aprende qué es Svelte, cómo preparar un proyecto y cómo construir interfaces con sus principales herramientas del lenguaje.",
+  conceptos: [
+    "Qué es Svelte, historia y características",
+    "Comparación con otros frameworks",
+    "Instalación y creación de un proyecto con Vite",
+    "Estructura del proyecto y archivos .svelte",
+    "Componentes y props",
+    "Lógica en el marcado: if, each y await",
+    "Eventos y bindings",
+    "Formularios y ciclo de vida",
+    "Editor de código con vista previa",
+  ],
+  reto: {
+    titulo: "Tu turno: modifica un componente.",
     descripcion:
-      "Descubre qué es Svelte, cómo evolucionó y cuándo puede ser una buena opción.",
-    conceptos: [
-      "Qué es Svelte",
-      "Historia del proyecto",
-      "Svelte frente a otros frameworks",
-      "Ventajas y aspectos a considerar",
-      "Editor con vista previa",
-    ],
-    reto: {
-      titulo: "Tu turno: cambia el ejemplo.",
-      descripcion:
-        "En el editor del final, cambia el nombre o la acción del botón. Observa cómo la vista previa refleja tus cambios.",
-    },
+      "Explora el editor del final: cambia el texto del saludo, añade un elemento HTML o modifica sus estilos. Comprueba el resultado en la vista previa.",
   },
+},
   {
     id: "reactividad-basica",
     icono: "↗",
