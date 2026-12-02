@@ -69,7 +69,7 @@ export const temas = [
     reto: {
       titulo: "Tu turno: prueba la redirección.",
       descripcion:
-        "Borra las cookies simuladas y abre /cuenta. ¿A qué ruta te manda y qué código aparece en el registro?",
+        "Borra la cookie de nombre y abre /cafeteria/cuenta. Comprueba la redirección 303 en la pestaña Red del navegador.",
     },
   },
   {

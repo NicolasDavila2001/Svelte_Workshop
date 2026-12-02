@@ -5,7 +5,7 @@
 <div class="panel">
   <div class="panel-heading">
     <span class="square orange"></span> Prueba esto
-    <small>{completadas}/4 MISIONES</small>
+    <small>{completadas}/{misiones.length} MISIONES</small>
   </div>
   <div class="contenido">
     <ol class="misiones">
@@ -29,9 +29,9 @@
       <p><strong>Qué observar en {vista.ruta}:</strong> {vista.observa}</p>
     </div>
     <p class="aviso">
-      Simulación: esta página es Svelte + Vite, así que el navegador imita a
-      SvelteKit. El código del panel «Proyecto SvelteKit» es el de una app
-      SvelteKit real.
+      Esta cafetería ejecuta SvelteKit: los enlaces, formularios y cookies usan
+      el servidor real. Puedes abrirla en otra pestaña y probarla también sin
+      JavaScript.
     </p>
   </div>
 </div>

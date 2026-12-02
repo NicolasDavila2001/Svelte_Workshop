@@ -1,23 +1,24 @@
 <script>
-  let { temas, activo, explorados, onSeleccionar } = $props();
+  let { temas, activo, explorados } = $props();
 </script>
 
 <aside>
-  <a class="brand" href="#inicio">
+  <a class="brand" href="/temas/svelte-basico">
     <b class="logo">S</b> svelte<span>lab</span><em>.</em>
   </a>
   <p class="nav-label">TALLER INTERACTIVO</p>
   <nav aria-label="Temario del tutorial">
     {#each temas as item (item.id)}
-      <button
+      <a
+        class="topic-link"
+        href="/temas/{item.id}"
         class:active={activo === item.id}
-        onclick={() => onSeleccionar(item.id)}
-        aria-current={activo === item.id ? "step" : undefined}
+        aria-current={activo === item.id ? "page" : undefined}
       >
         <span class="nav-icon">
           {explorados.includes(item.id) ? "✓" : item.icono}
         </span><span>{item.nombre}<small>{item.subtitulo}</small></span>
-      </button>
+      </a>
     {/each}
   </nav>
   <div class="sidebar-bottom">

@@ -1,6 +1,10 @@
 node_modules/
 .tools/
 dist/
+.svelte-kit/
+build/
+test-results/
+playwright-report/
 .vite/
 .env
 .env.*

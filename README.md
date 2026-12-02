@@ -1,59 +1,88 @@
-# Tutorial Svelte
+﻿# Tutorial Svelte
 
-Laboratorio con Svelte 5, JavaScript y Vite para una presentación en equipo. Incluye reactividad básica y avanzada (con RxJS), recuperación de errores y un simulador interactivo de SvelteKit básico. SvelteKit avanzado sigue pendiente.
-
-El proyecto sigue siendo Svelte + Vite: no ejecuta un servidor SvelteKit. Las rutas, cookies y respuestas HTTP del laboratorio son simuladas en memoria. Una cookie de nombre demuestra lectura y redirección, no autenticación real. La recarga del navegador simulado conserva su sesión; recargar la página real la reinicia. El simulador recarga el layout en cada navegación para mostrar el flujo; SvelteKit real reutiliza layouts y recarga datos según sus dependencias.
-
-## Requisitos
-
-- Node.js 24 LTS recomendado (mínimo 22.12).
-- npm y Git.
+Laboratorio práctico con Svelte 5, SvelteKit 3 y JavaScript. Conserva las demos de reactividad básica y avanzada (RxJS), recuperación de errores y la cafetería del equipo. Las rutas, los formularios, las cookies, las redirecciones y los errores ahora se ejecutan con SvelteKit real. El contenido pendiente de SvelteKit avanzado queda disponible para completar.
 
 ## Ejecutar
 
+Requiere Node.js 24 LTS recomendado (mínimo 22.17).
+
 ```sh
-npm ci
+npm ci --cache .tools/npm-cache
 npm run dev
 ```
 
-Abrir la dirección que muestra Vite en la terminal.
+En esta copia, `./iniciar-local.cmd` usa Node portable de `.tools/node` y abre el servidor en http://127.0.0.1:5173. También existe `iniciar-local.ps1` si la política de PowerShell permite scripts. Ninguno cambia la configuración de Windows. Las herramientas, la caché y los navegadores de pruebas permanecen dentro de la carpeta del proyecto. No hay instalaciones globales.
 
-En esta copia local también se puede ejecutar `./iniciar-local.ps1` desde PowerShell, con Node portable ubicado en `.tools/node/`. Esa carpeta es privada de la copia local y no se sube a GitHub. Quien clone el repositorio puede usar los comandos npm anteriores con su instalación de Node.
+- `/` redirige al primer tema.
+- `/temas/svelte-basico`, `/temas/reactividad-avanzada`, `/temas/svelte-avanzado`, `/temas/sveltekit-basico` y `/temas/sveltekit-avanzado` son rutas del laboratorio.
+- `/cafeteria` abre la aplicación real de la demo en una página independiente.
+- El bloque SvelteKit básico incrusta esa misma aplicación en un iframe. La navegación dentro del iframe ejecuta las mismas rutas y acciones que la página independiente.
 
-## Estructura
+## Organización
 
-- `src/App.svelte`: coordina la selección del bloque y el progreso de la sesión.
-- `src/lib/data/temas.js`: nombres, descripciones y conceptos del temario.
-- `src/lib/demos/registro.js`: asocia el identificador estable del tema con su componente.
-- `src/lib/layout/`: navegación lateral y presentación inicial.
-- `src/lib/components/`: encabezado del bloque, mini reto y espacio pendiente.
-- `src/lib/demos/`: demos independientes; cada una administra su propio estado.
-- `src/lib/demos/sveltekit-basico/`: simulador, datos de ejemplo y componentes de misiones, aplicación, registro y explorador de código.
-- `tests/`: pruebas del simulador con el ejecutor integrado de Node, sin dependencias adicionales.
-- `src/app.css`: estilos compartidos del laboratorio, en formato legible. Evitar selectores globales nuevos para elementos internos de demos; preferir un bloque `<style>` en cada componente nuevo.
-- `public/`: archivos estáticos.
+- `src/app.html`: plantilla HTML de SvelteKit.
+- `src/routes/+layout.svelte`: estilos globales y contenido de la aplicación.
+- `src/routes/(laboratorio)/+layout.svelte`: navegación, presentación y progreso compartidos entre temas.
+- `src/routes/(laboratorio)/temas/[tema]/`: carga del tema por identificador y renderizado de su demo.
+- `src/lib/data/temas.js`: textos, iconos y retos del temario.
+- `src/lib/demos/registro.js`: relaciona los identificadores con los componentes de las demos.
+- `src/lib/demos/`: ejemplos del equipo con su propio estado.
+- `src/lib/demos/sveltekit-basico/`: misiones y explorador del código real recibido del servidor.
+- `src/lib/cafeteria/`: catálogo, validación, opciones de cookies y estilos de la cafetería.
+- `static/`: archivos estáticos.
+
+El layout del laboratorio comparte el progreso mediante contexto por instancia, sin variables mutables globales en el servidor. Navegar entre temas conserva el progreso; recargar la página lo reinicia. Al cambiar de tema se reinicia el estado de su demo.
+
+## Dónde se aplica SvelteKit
+
+| Concepto | Implementación real |
+| --- | --- |
+| Layout compartido | `src/routes/cafeteria/+layout.svelte` |
+| Cookie leída en el servidor | `src/routes/cafeteria/+layout.server.js` |
+| Carga universal de datos | `src/routes/cafeteria/menu/+page.js` |
+| Parámetro de ruta y error 404 | `src/routes/cafeteria/menu/[id]/+page.js` |
+| Acción POST, validación y `fail(400)` | `src/routes/cafeteria/pedido/+page.server.js` |
+| Mejora progresiva con `use:enhance` | `src/routes/cafeteria/pedido/+page.svelte` |
+| Redirección 303 sin nombre | `src/routes/cafeteria/cuenta/+page.server.js` |
+| Página de error | `src/routes/cafeteria/+error.svelte` |
+
+Las cookies son HTTP reales, HttpOnly, con SameSite=Lax y limitadas a `/cafeteria`. La cookie guarda únicamente un nombre para el ejercicio: no representa autenticación. Se conserva al recargar y se elimina con las acciones de borrar o salir. No se almacenan pedidos en una base de datos.
+
+El visor del taller recibe el contenido real de los archivos de la cafetería mediante imports `?raw` en el `load` del servidor. La lista de archivos es explícita y solo incluye código didáctico, no archivos de entorno. El registro de la demo muestra el estado de las páginas recibidas; las peticiones y redirecciones intermedias se observan en la pestaña Red del navegador.
+
+SvelteKit 3 configura el framework y el adaptador en `vite.config.js`. Usa el alias nativo `#lib` declarado en `package.json`; algunas lecciones de versiones anteriores muestran `$lib` y `svelte.config.js`. La aplicación mantiene los conceptos de rutas, layouts, load y acciones del tutorial.
+
+## Validar
+
+```sh
+npm run check
+npm test
+npm run build
+npm run test:install-browsers
+npm run test:e2e
+```
+
+Las pruebas unitarias verifican la validación y la carga de productos. Playwright prueba la compilación de producción: demos del equipo, historial, progreso, iframe, rutas, cookies, respuestas 303/400/404, aislamiento entre sesiones y formularios con y sin JavaScript. También comprueba los cinco bloques en móvil. El navegador de pruebas se instala en `.tools/browsers`.
+
+```sh
+npm run preview   # Revisar la compilación
+npm start         # Ejecutar el servidor Node generado en build/
+```
+
+Para ejecutar `npm start` detrás de un proxy hay que configurar el origen público según la documentación de adapter-node. `npm run preview` basta para revisar el proyecto localmente.
 
 ## Agregar tu parte
 
-1. Crear una rama: `git switch -c parte/nombre-tema`.
-2. Crear un componente en `src/lib/demos/`, por ejemplo `MiParte.svelte`, con su estado y sus estilos locales.
-3. Registrar el componente en `src/lib/demos/registro.js` con el `id` del tema. Para un tema nuevo, agregar sus textos, icono y reto en `src/lib/data/temas.js`. No cambiar identificadores existentes al reordenar el temario. Mantener la lógica y los estilos del ejemplo dentro de su componente.
-4. Ejecutar `npm test` y `npm run build` antes de subir los cambios.
-5. Subir la rama y abrir un pull request hacia `main`.
-
-La selección del bloque y el progreso viven en `App.svelte`; se pasan datos y callbacks por props. Al cambiar de bloque, la demo anterior se desmonta y su estado se reinicia al volver. El progreso se conserva mientras la página esté abierta. No se requieren stores globales para estas interacciones.
-
-## Comandos
-
-```sh
-npm run dev      # Desarrollo
-npm test         # Rutas, formularios, redirecciones y sesión del simulador
-npm run build    # Compilar en dist/
-npm run preview  # Revisar la compilación localmente
-```
+1. Crear una rama con `git switch -c parte/nombre-tema`.
+2. Crear la demo en `src/lib/demos/` con estado y estilos propios.
+3. Registrar su componente en `src/lib/demos/registro.js` usando el identificador del tema. Un tema nuevo también se agrega a `src/lib/data/temas.js` con icono y reto.
+4. Si el ejemplo usa servidor, crear rutas reales en `src/routes`; mantener las acciones y el acceso a cookies en archivos `+page.server.js` o `+layout.server.js`.
+5. Ejecutar las comprobaciones y abrir un pull request hacia `main`.
 
 ## Referencias
 
-- [Tutorial oficial de Svelte](https://svelte.dev/tutorial/svelte/welcome-to-svelte)
-- [Documentación de Vite](https://vite.dev/guide/)
-- [Carga y reutilización de datos en SvelteKit](https://svelte.dev/docs/kit/load#Rerunning-load-functions)
+- [Tutorial oficial](https://svelte.dev/tutorial)
+- [Rutas de SvelteKit](https://svelte.dev/docs/kit/routing)
+- [Formularios y acciones](https://svelte.dev/docs/kit/form-actions)
+- [Carga de datos](https://svelte.dev/docs/kit/load)
+- [Configuración en SvelteKit 3](https://svelte.dev/docs/kit/migrating-to-sveltekit-3)

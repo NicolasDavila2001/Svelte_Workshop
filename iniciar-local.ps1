@@ -12,7 +12,7 @@ $env:PATH = "$nodeDirectory;$env:PATH"
 $env:npm_config_cache = Join-Path $PSScriptRoot '.tools\npm-cache'
 $env:npm_config_prefix = Join-Path $PSScriptRoot '.tools\npm-global'
 
-if (-not (Test-Path -LiteralPath (Join-Path $PSScriptRoot 'node_modules\vite\bin\vite.js'))) {
+if (-not (Test-Path -LiteralPath (Join-Path $PSScriptRoot 'node_modules\@sveltejs\kit\package.json'))) {
     & (Join-Path $nodeDirectory 'npm.cmd') ci
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }

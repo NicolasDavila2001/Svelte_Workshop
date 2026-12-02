@@ -118,7 +118,7 @@ nav {
   display: grid;
   gap: 9px;
 }
-nav button {
+nav .topic-link {
   border: 1px solid transparent;
   display: flex;
   align-items: center;
@@ -130,12 +130,14 @@ nav button {
   color: var(--texto-medio);
   font-size: 14px;
 }
-nav button.active {
+nav .topic-link.active {
   background: var(--acento-tenue);
   border-color: var(--acento-borde);
   color: var(--acento-texto);
 }
 .nav-icon {
+  flex-shrink: 0;
+  white-space: nowrap;
   font-family: monospace;
   font-size: 22px;
   width: 25px;
@@ -410,7 +412,11 @@ input[type="range"] {
 .result {
   text-align: center;
   padding: 37px 18px 25px;
-  background: radial-gradient(ellipse at center, var(--acento-tenue) 0, transparent 72%);
+  background: radial-gradient(
+    ellipse at center,
+    var(--acento-tenue) 0,
+    transparent 72%
+  );
 }
 .result .eyebrow {
   font-size: 10px;
@@ -617,7 +623,7 @@ button:active:not(:disabled) {
     gap: 6px;
     margin-top: 22px;
   }
-  nav button {
+  nav .topic-link {
     flex-shrink: 0;
     padding: 10px;
     font-size: 12px;

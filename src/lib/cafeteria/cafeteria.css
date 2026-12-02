@@ -1,0 +1,112 @@
+.cafeteria-app {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: var(--campo);
+  color: var(--texto);
+  font-size: 16px;
+}
+.cafeteria-barra,
+.cafeteria-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--superficie-suave);
+  border-bottom: 1px solid var(--borde);
+}
+.cafeteria-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cafeteria-enlaces a {
+  padding: 6px;
+  border-radius: 5px;
+  font-size: 14px;
+}
+.cafeteria-enlaces a[aria-current="page"] {
+  background: var(--acento-tenue);
+  color: var(--acento-texto);
+}
+.cafeteria-saludo {
+  margin-left: auto;
+  font-size: 14px;
+}
+.cafeteria-pagina {
+  padding: 24px;
+  min-height: 250px;
+}
+.cafeteria-pagina h1 {
+  font-size: 26px;
+  letter-spacing: -0.6px;
+  line-height: 1.2;
+  margin: 0 0 18px;
+}
+.cafeteria-pagina p {
+  line-height: 1.7;
+}
+.cafeteria-pagina li {
+  margin-bottom: 12px;
+}
+.cafeteria-pagina a,
+.cafeteria-pie a {
+  color: var(--acento-texto);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cafeteria-app form {
+  display: grid;
+  gap: 10px;
+  max-width: 420px;
+}
+.cafeteria-app label {
+  margin: 0;
+  font-size: 16px;
+}
+.cafeteria-app input,
+.cafeteria-app select {
+  min-width: 0;
+  width: 100%;
+  font: inherit;
+  padding: 10px;
+  background: var(--campo);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  color: var(--texto);
+  margin: 0;
+}
+.cafeteria-app button {
+  border: 1px solid var(--acento-borde);
+  border-radius: 6px;
+  background: var(--acento);
+  color: var(--sobre-acento);
+  padding: 10px 14px;
+  font-weight: 600;
+}
+.cafeteria-app .error {
+  color: #a93226;
+}
+.cafeteria-app .exito {
+  color: var(--verde);
+}
+.cafeteria-pie {
+  border-top: 1px solid var(--borde);
+  border-bottom: 0;
+  font-size: 12px;
+}
+.cafeteria-pie button {
+  font-size: 12px;
+  padding: 7px;
+}
+.cafeteria-pie form {
+  margin: 0;
+}
+@media (max-width: 500px) {
+  .cafeteria-pagina {
+    padding: 20px 16px;
+  }
+  .cafeteria-saludo {
+    margin-left: 0;
+  }
+}
