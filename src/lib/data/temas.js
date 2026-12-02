@@ -1,5 +1,7 @@
 export const temas = [
   {
+    id: "svelte-basico",
+    icono: "{ }",
     nombre: "Svelte básico",
     subtitulo: "Los fundamentos",
     descripcion: "Cambia el estado. Mira cómo responde la interfaz.",
@@ -9,19 +11,34 @@ export const temas = [
       "Props y eventos",
       "Condicionales y listas",
     ],
+    reto: {
+      titulo: "Tu turno: cambia las reglas.",
+      descripcion:
+        "Prueba un incremento de 3. ¿Cuántos clics necesitas para llegar a 15?",
+    },
   },
   {
+    id: "reactividad-avanzada",
+    icono: "≋",
     nombre: "Reactividad avanzada",
     subtitulo: "Más allá de $state",
-    descripcion: "Modifica datos internos, clases y colecciones. Todo responde solo.",
+    descripcion:
+      "Modifica datos internos, clases y colecciones. Todo responde solo.",
     conceptos: [
       "Estado profundo",
       "Clases reactivas",
-      "SvelteSet y SvelteMap",
+      "SvelteSet",
       "Stores con RxJS",
     ],
+    reto: {
+      titulo: "Tu turno: escribe sin que te atrapen.",
+      descripcion:
+        'Busca "fresas" en el buscador. ¿Puedes escribirlo con una sola búsqueda realizada?',
+    },
   },
   {
+    id: "svelte-avanzado",
+    icono: "◇",
     nombre: "Svelte avanzado",
     subtitulo: "Más posibilidades",
     descripcion: "Aísla un error y recupera solo la parte que falló.",
@@ -31,8 +48,15 @@ export const temas = [
       "Animaciones",
       "Límites de errores",
     ],
+    reto: {
+      titulo: "Tu turno: recupera el componente.",
+      descripcion:
+        "Provoca un fallo, recupera el componente y comprueba que puedes seguir navegando.",
+    },
   },
   {
+    id: "sveltekit-basico",
+    icono: "▤",
     nombre: "SvelteKit básico",
     subtitulo: "Construye una aplicación",
     descripcion: "Un espacio para experimentar con rutas, datos y formularios.",
@@ -42,8 +66,15 @@ export const temas = [
       "Formularios y cookies",
       "Errores y redirecciones",
     ],
+    reto: {
+      titulo: "Tu turno: prueba la redirección.",
+      descripcion:
+        "Borra las cookies simuladas y abre /cuenta. ¿A qué ruta te manda y qué código aparece en el registro?",
+    },
   },
   {
+    id: "sveltekit-avanzado",
+    icono: "⌘",
     nombre: "SvelteKit avanzado",
     subtitulo: "El siguiente nivel",
     descripcion: "Explora cómo se comporta una aplicación completa.",
@@ -53,5 +84,10 @@ export const temas = [
       "Renderizado",
       "Opciones de enlaces",
     ],
+    reto: {
+      titulo: "Una idea, un experimento.",
+      descripcion:
+        "Comparar el renderizado de una página y observar cómo actúa un hook.",
+    },
   },
 ];

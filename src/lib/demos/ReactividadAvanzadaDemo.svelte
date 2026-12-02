@@ -4,7 +4,13 @@
 
   const pesos = (valor) => `$${valor.toLocaleString("es-CO")}`;
 
-  const productosDisponibles = ["Pan", "Frutas", "Almuerzo", "Jugo", "Empanada"];
+  const productosDisponibles = [
+    "Pan",
+    "Frutas",
+    "Almuerzo",
+    "Jugo",
+    "Empanada",
+  ];
 
   let pedido = $state({
     mesa: 4,
@@ -176,8 +182,10 @@ busqueda.next(evento.target.value);
               <button
                 class="mini"
                 onclick={() => producto.quitar()}
-                disabled={producto.cantidad === 0}>-</button
+                disabled={producto.cantidad === 0}
               >
+                -
+              </button>
               <b>{producto.cantidad}</b>
               <button class="mini" onclick={() => producto.agregar()}>+</button>
             </span>
@@ -197,14 +205,15 @@ busqueda.next(evento.target.value);
     </div>
     <div class="contenido">
       <p class="explicacion">
-        <code>SvelteSet</code> es un <code>Set</code> que avisa a la interfaz
-        cuando cambia.
+        <code>SvelteSet</code> es un <code>Set</code> que avisa a la interfaz cuando
+        cambia.
       </p>
       <div class="favoritos">
         {#each menu as producto (producto)}
           <button
             class="mini"
             class:marcado={favoritos.has(producto)}
+            aria-pressed={favoritos.has(producto)}
             onclick={() => alternarFavorito(producto)}
           >
             {favoritos.has(producto) ? "★" : "☆"}
@@ -228,7 +237,13 @@ busqueda.next(evento.target.value);
         <code>$resultados</code>. <code>debounceTime</code> espera a que dejes de
         escribir.
       </p>
-      <input type="text" placeholder="Busca un producto..." oninput={alEscribir} />
+      <label for="buscar-producto">Buscar un producto</label>
+      <input
+        id="buscar-producto"
+        type="text"
+        placeholder="Busca un producto..."
+        oninput={alEscribir}
+      />
       <p class="total">
         Teclas <strong>{teclasPresionadas}</strong> · Búsquedas
         <strong>{busquedasRealizadas}</strong>

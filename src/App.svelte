@@ -5,13 +5,13 @@
   import TemaHeader from "./lib/components/TemaHeader.svelte";
   import MiniReto from "./lib/components/MiniReto.svelte";
   import BloquePendiente from "./lib/components/BloquePendiente.svelte";
-  import ReactividadDemo from "./lib/demos/ReactividadDemo.svelte";
-  import ErroresDemo from "./lib/demos/ErroresDemo.svelte";
-  import ReactividadAvanzadaDemo from "./lib/demos/ReactividadAvanzadaDemo.svelte";
 
-  let activo = $state(0);
+  import { demos } from "./lib/demos/registro.js";
+
+  let activo = $state(temas[0].id);
   let explorados = $state([]);
-  const tema = $derived(temas[activo]);
+  const tema = $derived(temas.find((item) => item.id === activo));
+  const Demo = $derived(demos[tema.id]);
 
   function alternarExplorado() {
     explorados = explorados.includes(activo)
@@ -41,24 +41,22 @@
         Svelte 5 <i>·</i> JavaScript
       </span>
     </header>
-    <Hero />
+    <Hero cantidad={temas.length} />
     <section class="workspace" aria-labelledby="tema">
       <TemaHeader
         {tema}
         explorado={explorados.includes(activo)}
         onMarcar={alternarExplorado}
       />
-      {#if activo === 0}
-        <ReactividadDemo />
-      {:else if activo === 1}
-        <ReactividadAvanzadaDemo />
-      {:else if activo === 2}
-        <ErroresDemo />
-      {:else}
-        <BloquePendiente {activo} />
-      {/if}
+      {#key tema.id}
+        {#if Demo}
+          <Demo />
+        {:else}
+          <BloquePendiente {tema} />
+        {/if}
+      {/key}
     </section>
-    <MiniReto {activo} />
+    <MiniReto reto={tema.reto} />
     <footer>
       <span>Hecho con Svelte. Construido en equipo.</span><span>
         Experimentar también es aprender.
