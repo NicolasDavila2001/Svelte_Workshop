@@ -1,0 +1,314 @@
+.adv-workshop {
+  min-width: 0;
+}
+.adv-workshop p {
+  font-size: 16px;
+  line-height: 1.75;
+}
+.adv-intro {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px;
+  margin-bottom: 24px;
+  border: 1px solid var(--acento-borde);
+  border-radius: 12px;
+  background: linear-gradient(115deg, var(--acento-tenue), var(--superficie));
+}
+.adv-intro h3 {
+  margin: 12px 0;
+  font-size: clamp(24px, 2.6vw, 34px);
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+.adv-intro p {
+  max-width: 650px;
+  margin-bottom: 0;
+  color: var(--texto-medio);
+}
+.adv-progress {
+  display: grid;
+  gap: 7px;
+  flex-shrink: 0;
+  text-align: right;
+  font-size: 14px;
+}
+.adv-progress strong {
+  font-size: 42px;
+  color: var(--acento-texto);
+  letter-spacing: -2px;
+}
+.adv-progress strong span {
+  font-size: 24px;
+  color: var(--texto-suave);
+}
+.adv-progress small {
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+.adv-selector {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 28px;
+}
+.adv-selector button {
+  text-align: left;
+  padding: 16px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--superficie);
+  color: var(--texto);
+}
+.adv-selector button span {
+  display: block;
+  font-weight: 650;
+  font-size: 16px;
+}
+.adv-selector button small {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--texto-medio);
+}
+.adv-selector .seleccionada {
+  border-color: var(--acento-texto);
+  background: var(--acento-tenue);
+  box-shadow: inset 0 -3px var(--acento);
+}
+.adv-guide {
+  margin: 0 0 25px;
+}
+.adv-guide h3 {
+  font-size: 24px;
+  letter-spacing: -0.6px;
+  margin: 12px 0;
+}
+.adv-guide p {
+  color: var(--texto-medio);
+}
+.adv-guide dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding: 20px 0 0;
+  margin: 0;
+  border-top: 1px solid var(--borde);
+}
+.adv-guide dt {
+  font: 650 14px/1.6 monospace;
+  color: var(--acento-texto);
+  overflow-wrap: anywhere;
+}
+.adv-guide dd {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--texto-medio);
+}
+.adv-experiment-body {
+  padding: 22px;
+  min-width: 0;
+}
+.adv-workshop .adv-instruction {
+  margin: 0 0 20px;
+  font-size: 15px;
+}
+.adv-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.adv-controls label {
+  font-size: 14px;
+  color: var(--texto);
+  margin: 0;
+}
+.adv-controls input,
+.adv-controls select {
+  max-width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  color: var(--texto);
+  background: var(--campo);
+  font: inherit;
+}
+.adv-controls input {
+  margin: 0;
+  width: auto;
+}
+.adv-controls select {
+  appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m3 5 4 4 4-4' fill='none' stroke='%235e5852' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+.adv-controls select:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+}
+.adv-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.adv-results > div {
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 18px;
+  background: var(--superficie-suave);
+  overflow-wrap: anywhere;
+}
+.adv-results span {
+  font-size: 13px;
+  color: var(--texto-medio);
+}
+.adv-results strong {
+  font-size: 24px;
+}
+.adv-results code {
+  font-size: 13px;
+}
+.adv-workshop pre {
+  padding: 18px;
+  font-size: 13px;
+  line-height: 1.75;
+  max-width: 100%;
+  overflow: auto;
+  background: var(--superficie-suave);
+  border-radius: 8px;
+}
+.adv-workshop .adv-caption {
+  font-size: 13px;
+  color: var(--texto-medio);
+  overflow-wrap: anywhere;
+}
+.adv-reflection {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 26px;
+  padding: 25px 0;
+}
+.adv-reflection p {
+  margin-bottom: 0;
+  font-size: 15px;
+  color: var(--texto-medio);
+}
+.adv-challenge {
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--acento-tenue);
+  border: 1px solid var(--acento-borde);
+  border-radius: 9px;
+  padding: 22px;
+  margin-bottom: 24px;
+}
+.adv-challenge h4 {
+  font-size: 18px;
+  margin: 10px 0;
+}
+.adv-challenge p {
+  font-size: 15px;
+  margin-bottom: 0;
+}
+.adv-challenge button {
+  flex-shrink: 0;
+}
+.adv-code {
+  border: 1px solid var(--borde);
+  border-radius: 9px;
+  overflow: hidden;
+}
+.adv-code summary {
+  padding: 18px;
+  cursor: pointer;
+  font-weight: 650;
+  font-size: 14px;
+}
+.adv-code summary span {
+  margin-left: 15px;
+  font-weight: 400;
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+.adv-code .panel {
+  border: 0;
+  border-top: 1px solid var(--borde);
+  border-radius: 0;
+}
+.adv-workshop .adv-reference {
+  font-size: 13px;
+  color: var(--texto-medio);
+}
+.adv-reference a {
+  text-decoration: underline;
+  color: var(--acento-texto);
+  text-underline-offset: 3px;
+}
+@media (max-width: 1000px) {
+  .adv-intro {
+    padding: 22px;
+    gap: 20px;
+  }
+  .adv-progress {
+    font-size: 12px;
+  }
+  .adv-progress strong {
+    font-size: 34px;
+  }
+  .adv-guide dl {
+    gap: 14px;
+  }
+  .adv-challenge {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (max-width: 600px) {
+  .adv-intro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .adv-progress {
+    text-align: left;
+  }
+  .adv-selector {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .adv-selector button {
+    padding: 13px;
+  }
+  .adv-selector button small {
+    font-size: 12px;
+  }
+  .adv-guide dl,
+  .adv-reflection,
+  .adv-results {
+    grid-template-columns: 1fr;
+  }
+  .adv-experiment-body {
+    padding: 16px;
+  }
+  .adv-code summary span {
+    display: block;
+    margin: 8px 0 0;
+  }
+  .adv-controls {
+    align-items: stretch;
+  }
+  .adv-controls input,
+  .adv-controls select {
+    width: 100%;
+  }
+}

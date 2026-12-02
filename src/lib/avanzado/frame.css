@@ -1,0 +1,81 @@
+.advanced-frame {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 22px;
+  font-size: 16px;
+  color: var(--texto);
+  background: var(--campo);
+}
+.advanced-frame h1 {
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+  margin: 14px 0;
+}
+.advanced-frame h2 {
+  font-size: 20px;
+}
+.advanced-frame p {
+  line-height: 1.7;
+}
+.advanced-frame a {
+  color: var(--acento-texto);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.advanced-frame button {
+  padding: 10px 14px;
+  border: 1px solid var(--acento-borde);
+  border-radius: 6px;
+  background: var(--acento);
+  color: var(--sobre-acento);
+}
+.advanced-frame input,
+.advanced-frame select {
+  max-width: 100%;
+  padding: 9px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: var(--campo);
+  color: var(--texto);
+  font: inherit;
+}
+.advanced-frame pre {
+  font-size: 13px;
+  overflow: auto;
+  background: var(--superficie-suave);
+  border-radius: 7px;
+  padding: 16px;
+}
+.advanced-frame .acciones {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 16px 0;
+}
+.advanced-frame .dato {
+  border: 1px solid var(--borde);
+  background: var(--superficie-suave);
+  padding: 14px;
+  margin: 12px 0;
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+}
+.advanced-frame .dato strong {
+  display: block;
+  font-size: 13px;
+  color: var(--texto-suave);
+  margin-bottom: 6px;
+}
+.advanced-frame .frame-label {
+  font: 11px monospace;
+  letter-spacing: 1px;
+  color: var(--acento-texto);
+}
+.advanced-frame .grupo-banner {
+  padding: 12px;
+  border: 1px dashed var(--verde);
+  color: var(--verde);
+  margin: 14px 0;
+}

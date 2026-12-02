@@ -1,6 +1,6 @@
 ﻿# Tutorial Svelte
 
-Laboratorio práctico con Svelte 5, SvelteKit 3 y JavaScript. Conserva las demos de reactividad básica y avanzada (RxJS), recuperación de errores y la cafetería del equipo. Las rutas, los formularios, las cookies, las redirecciones y los errores ahora se ejecutan con SvelteKit real. El contenido pendiente de SvelteKit avanzado queda disponible para completar.
+Laboratorio práctico con Svelte 5, SvelteKit 3 y JavaScript. Incluye las demos de reactividad básica y avanzada (RxJS), recuperación de errores, la cafetería del equipo y seis estaciones de SvelteKit avanzado. Las rutas, formularios, cookies, redirecciones y errores se ejecutan con SvelteKit real.
 
 ## Ejecutar
 
@@ -27,7 +27,10 @@ En esta copia, `./iniciar-local.cmd` usa Node portable de `.tools/node` y abre e
 - `src/lib/data/temas.js`: textos, iconos y retos del temario.
 - `src/lib/demos/registro.js`: relaciona los identificadores con los componentes de las demos.
 - `src/lib/demos/`: ejemplos del equipo con su propio estado.
-- `src/lib/demos/sveltekit-basico/`: misiones y explorador del código real recibido del servidor.
+- `src/lib/demos/sveltekit-basico/`: misiones de la cafetería.
+- `src/lib/components/ExploradorCodigo.svelte`: visor compartido del código real de ambos talleres.
+- `src/lib/avanzado/`: lecciones públicas, controles y componentes del taller avanzado.
+- `src/routes/avanzado/`: rutas y endpoints reales de los experimentos avanzados.
 - `src/lib/cafeteria/`: catálogo, validación, opciones de cookies y estilos de la cafetería.
 - `static/`: archivos estáticos.
 
@@ -52,6 +55,27 @@ El visor del taller recibe el contenido real de los archivos de la cafetería me
 
 SvelteKit 3 configura el framework y el adaptador en `vite.config.js`. Usa el alias nativo `#lib` declarado en `package.json`; algunas lecciones de versiones anteriores muestran `$lib` y `svelte.config.js`. La aplicación mantiene los conceptos de rutas, layouts, load y acciones del tutorial.
 
+## Taller de SvelteKit avanzado
+
+La ruta /temas/sveltekit-avanzado reúne seis estaciones con explicación pública, tres conceptos clave, experimento real, observaciones, pregunta para discutir, reto y código fuente. No contiene notas privadas para un expositor.
+
+| Estación | Qué se ejecuta |
+| --- | --- |
+| Hooks | handle, RequestEvent/locals, handleFetch y handleError; IDs por petición, subpetición y fallo controlado. |
+| Rutas avanzadas | Parámetro opcional, rest, matchers registrados con defineParams, grupo (aula) y salida de layouts con +page@.svelte. |
+| Renderizado | Páginas SSR+CSR, ssr=false, csr=false y prerender=true; inspección del HTML recibido y trailingSlash. |
+| Navegación | Precarga por enlace y preloadData, conservación de layout y recarga completa. |
+| Carga avanzada | Load de servidor + universal, parent(), dependencia personalizada, invalidate y refreshAll. |
+| Entorno | Variables públicas/privadas declaradas con defineEnvVars y consulta a un endpoint que no expone el valor privado. |
+
+Las demos incrustadas se pueden abrir como páginas independientes. La precarga usa una demora didáctica de 350 ms en las fichas, no una medición inventada. La página prerenderizada fija su fecha al compilar en producción; en desarrollo se regenera al solicitarla.
+
+El progreso de los retos es una marca manual guardada en sessionStorage por pestaña. Los contadores se mantienen en cada navegador y la revisión de carga usa una cookie HttpOnly limitada a /avanzado. No hay arrays ni contadores mutables compartidos en el servidor. Dos estudiantes con perfiles de navegador separados no alteran las revisiones del otro; pestañas del mismo perfil comparten cookies, como en cualquier web.
+
+No se necesitan credenciales. src/env.js ofrece valores didácticos por defecto y .env.example documenta opciones para el futuro hosting. Los valores reales de variables privadas y los archivos .env nunca se incluyen en el catálogo de código. El fallo controlado devuelve un mensaje público y un ID; los errores ajenos a la demo conservan el tratamiento normal de SvelteKit.
+
+Para alojar las demos completas se necesita un entorno compatible con el servidor de SvelteKit (actualmente adapter-node); un hosting exclusivamente estático no ejecutaría hooks ni endpoints. La publicación se hará por separado. La compilación valida y genera también el ejemplo prerenderizado.
+
 ## Validar
 
 ```sh
@@ -63,6 +87,8 @@ npm run test:e2e
 ```
 
 Las pruebas unitarias verifican la validación y la carga de productos. Playwright prueba la compilación de producción: demos del equipo, historial, progreso, iframe, rutas, cookies, respuestas 303/400/404, aislamiento entre sesiones y formularios con y sin JavaScript. También comprueba los cinco bloques en móvil. El navegador de pruebas se instala en `.tools/browsers`.
+
+El taller avanzado añade pruebas de hooks y errores, parámetros opcionales/rest y matchers, grupos y salida de layouts, HTML SSR/CSR, prerender y barra final, reutilización de precargas, invalidación selectiva, aislamiento de revisiones y progreso, y separación de entorno público/privado. Las seis estaciones se comprueban también a 390 px.
 
 ```sh
 npm run preview   # Revisar la compilación

@@ -77,17 +77,20 @@ export const temas = [
     icono: "⌘",
     nombre: "SvelteKit avanzado",
     subtitulo: "El siguiente nivel",
-    descripcion: "Explora cómo se comporta una aplicación completa.",
+    descripcion:
+      "Sigue una petición, decide dónde renderizar y actualiza solo lo necesario.",
     conceptos: [
       "Hooks",
       "Rutas avanzadas",
       "Renderizado",
       "Opciones de enlaces",
+      "Carga avanzada",
+      "Variables de entorno",
     ],
     reto: {
-      titulo: "Una idea, un experimento.",
+      titulo: "Conecta las piezas.",
       descripcion:
-        "Comparar el renderizado de una página y observar cómo actúa un hook.",
+        "Recorre las seis estaciones y explica qué trabaja en el servidor, qué trabaja en el navegador y qué datos pertenecen a cada estudiante.",
     },
   },
 ];

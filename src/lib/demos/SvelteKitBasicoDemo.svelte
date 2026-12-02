@@ -1,8 +1,8 @@
-<script>
+﻿<script>
   import { SvelteSet } from "svelte/reactivity";
   import { onMount } from "svelte";
   import Misiones from "./sveltekit-basico/Misiones.svelte";
-  import ExploradorProyecto from "./sveltekit-basico/ExploradorProyecto.svelte";
+  import ExploradorProyecto from "../components/ExploradorCodigo.svelte";
 
   let { codigo = [] } = $props();
   let marco;
