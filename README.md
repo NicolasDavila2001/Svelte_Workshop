@@ -1,6 +1,6 @@
 ﻿# Tutorial Svelte
 
-Laboratorio práctico con Svelte 5, SvelteKit 3 y JavaScript. Incluye las demos de reactividad básica y avanzada (RxJS), recuperación de errores, la cafetería del equipo y seis estaciones de SvelteKit avanzado. Las rutas, formularios, cookies, redirecciones y errores se ejecutan con SvelteKit real.
+Laboratorio práctico con Svelte 5, SvelteKit 3 y JavaScript. Incluye las demos de reactividad básica y avanzada (RxJS), recuperación de errores, el simulador paso a paso de SvelteKit básico, la cafetería del equipo y seis estaciones de SvelteKit avanzado. Las rutas, formularios, cookies, redirecciones y errores se ejecutan con SvelteKit real.
 
 ## Ejecutar
 
@@ -16,7 +16,7 @@ En esta copia, `./iniciar-local.cmd` usa Node portable de `.tools/node` y abre e
 - `/` redirige al primer tema.
 - `/temas/svelte-basico` (Fundamentos), `/temas/reactividad-basica`, `/temas/reactividad-avanzada`, `/temas/svelte-avanzado`, `/temas/sveltekit-basico` y `/temas/sveltekit-avanzado` son rutas del laboratorio.
 - `/cafeteria` abre la aplicación real de la demo en una página independiente.
-- El bloque SvelteKit básico incrusta esa misma aplicación en un iframe. La navegación dentro del iframe ejecuta las mismas rutas y acciones que la página independiente.
+- El bloque SvelteKit básico muestra un simulador paso a paso: un navegador de práctica, el registro «Lo que hizo SvelteKit» y el árbol de carpetas del proyecto. Su aviso enlaza a `/cafeteria` para ver los mismos conceptos con SvelteKit real.
 
 ## Organización
 
@@ -27,8 +27,8 @@ En esta copia, `./iniciar-local.cmd` usa Node portable de `.tools/node` y abre e
 - `src/lib/data/temas.js`: textos, iconos y retos del temario.
 - `src/lib/demos/registro.js`: relaciona los identificadores con los componentes de las demos.
 - `src/lib/demos/`: presentación de Fundamentos, playground oficial incrustado y demos interactivas de reactividad.
-- `src/lib/demos/sveltekit-basico/`: misiones de la cafetería.
-- `src/lib/components/ExploradorCodigo.svelte`: visor compartido del código real de ambos talleres.
+- `src/lib/demos/sveltekit-basico/`: simulador de SvelteKit básico. `servidor.js` imita cada paso de SvelteKit y lo anota; `proyecto.js` guarda el árbol de carpetas y el código de ejemplo; los componentes muestran la app simulada, las misiones, el registro y el explorador de archivos.
+- `src/lib/components/ExploradorCodigo.svelte`: visor del código real del taller avanzado.
 - `src/lib/avanzado/`: lecciones públicas, controles y componentes del taller avanzado.
 - `src/routes/avanzado/`: rutas y endpoints reales de los experimentos avanzados.
 - `src/lib/cafeteria/`: catálogo, validación, opciones de cookies y estilos de la cafetería.
@@ -51,7 +51,9 @@ El layout del laboratorio comparte el progreso mediante contexto por instancia, 
 
 Las cookies son HTTP reales, HttpOnly, con SameSite=Lax y limitadas a `/cafeteria`. La cookie guarda únicamente un nombre para el ejercicio: no representa autenticación. Se conserva al recargar y se elimina con las acciones de borrar o salir. No se almacenan pedidos en una base de datos.
 
-El visor del taller recibe el contenido real de los archivos de la cafetería mediante imports `?raw` en el `load` del servidor. La lista de archivos es explícita y solo incluye código didáctico, no archivos de entorno. El registro de la demo muestra el estado de las páginas recibidas; las peticiones y redirecciones intermedias se observan en la pestaña Red del navegador.
+El bloque SvelteKit básico no ejecuta esta cafetería: su simulador (`servidor.js`) recorre los mismos pasos que SvelteKit (petición, action, `load`, cookies, redirección, error y render) y los anota en el registro. El código que muestra está en `proyecto.js` y usa la sintaxis de SvelteKit 3. En la cafetería real de `/cafeteria`, las peticiones y redirecciones se observan en la pestaña Red del navegador.
+
+El visor de SvelteKit avanzado recibe el contenido real de sus archivos mediante imports `?raw` en el `load` del servidor. La lista de archivos es explícita y solo incluye código didáctico, no archivos de entorno.
 
 SvelteKit 3 configura el framework y el adaptador en `vite.config.js`. Usa el alias nativo `#lib` declarado en `package.json`; algunas lecciones de versiones anteriores muestran `$lib` y `svelte.config.js`. La aplicación mantiene los conceptos de rutas, layouts, load y acciones del tutorial.
 
@@ -86,7 +88,7 @@ npm run test:install-browsers
 npm run test:e2e
 ```
 
-Las pruebas unitarias verifican la validación y la carga de productos. Playwright prueba la compilación de producción: demos del equipo, historial, progreso, iframe, rutas, cookies, respuestas 303/400/404, aislamiento entre sesiones y formularios con y sin JavaScript. También comprueba los seis bloques en móvil. El navegador de pruebas se instala en `.tools/browsers`.
+Las pruebas unitarias verifican la validación y la carga de productos de la cafetería, y el simulador de SvelteKit básico. Playwright prueba la compilación de producción: demos del equipo, historial, progreso, el simulador paso a paso, rutas, cookies, respuestas 303/400/404, aislamiento entre sesiones y formularios con y sin JavaScript. También comprueba los seis bloques en móvil. El navegador de pruebas se instala en `.tools/browsers`.
 
 El taller avanzado añade pruebas de hooks y errores, parámetros opcionales/rest y matchers, grupos y salida de layouts, HTML SSR/CSR, prerender y barra final, reutilización de precargas, invalidación selectiva, aislamiento de revisiones y progreso, y separación de entorno público/privado. Las seis estaciones se comprueban también a 390 px.
 

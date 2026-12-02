@@ -1,5 +1,4 @@
 import { test, expect } from "@playwright/test";
-import { readFile } from "node:fs/promises";
 
 test("el laboratorio conserva las demos y el progreso al cambiar de ruta", async ({
   page,
@@ -83,62 +82,59 @@ test("los editores de Reactividad básica aplican estado, cálculos y efectos", 
   await expect(page.locator(".numero-grande").last()).toHaveText("4");
 });
 
-test("la cafetería del taller usa rutas reales y el visor muestra el código ejecutado", async ({
+test("el simulador de SvelteKit básico muestra el árbol del proyecto y cada paso", async ({
   page,
 }) => {
+  const errores = [];
+  page.on("pageerror", (error) => errores.push(error.message));
   await page.goto("/temas/sveltekit-basico");
-  await expect(page.locator(".registro ul")).toContainText("200 · /cafeteria");
-  const cafeteria = page.frameLocator(
-    'iframe[title="Cafetería SvelteKit real"]',
-  );
-  await cafeteria.getByRole("link", { name: "Menú", exact: true }).click();
-  await cafeteria
-    .getByRole("link", { name: "Pan integral", exact: true })
-    .click();
+  const app = page.locator(".app");
+  const registro = page.locator(".registro ol");
+  const direccion = page.getByLabel("Dirección de la página");
+  await expect(registro).toContainText("GET /");
+  const arbol = page.getByRole("list", { name: "Archivos del proyecto" });
+  await expect(arbol).toContainText("routes/");
+  await expect(arbol).toContainText("[id]/");
+
+  await app.getByRole("link", { name: "Menú", exact: true }).click();
+  await app.getByRole("link", { name: "Pan integral", exact: true }).click();
   await expect(
-    cafeteria.getByRole("heading", { name: "Pan integral" }),
+    app.getByRole("heading", { name: "Pan integral" }),
   ).toBeVisible();
-  await expect(page.getByLabel("Dirección de la cafetería")).toHaveValue(
-    "/cafeteria/menu/2",
-  );
-  await cafeteria.getByRole("link", { name: "Pedido", exact: true }).click();
-  await cafeteria.getByLabel("Tu nombre", { exact: true }).fill("Equipo");
-  await cafeteria.getByRole("button", { name: "Pedir", exact: true }).click();
-  await expect(cafeteria.getByRole("status")).toBeVisible();
-  await page.getByRole("button", { name: "Recargar la cafetería" }).click();
-  await expect(cafeteria.locator(".cafeteria-saludo")).toContainText("Equipo");
-  await cafeteria
-    .getByRole("button", { name: "Borrar cookie de nombre" })
-    .click();
-  await expect(cafeteria.locator(".cafeteria-saludo")).toContainText(
-    "visitante",
-  );
-  await cafeteria.getByRole("link", { name: "Cuenta", exact: true }).click();
-  await expect(
-    cafeteria.getByRole("heading", { name: "Haz tu pedido" }),
-  ).toBeVisible();
-  await page.getByLabel("Dirección de la cafetería").fill("/cafeteria/menu/99");
+  await expect(direccion).toHaveValue("/menu/2");
+  await expect(registro).toContainText('params.id = "2"');
+
+  await app.getByRole("link", { name: "Pedido", exact: true }).click();
+  await app.getByRole("button", { name: "Pedir", exact: true }).click();
+  await expect(app.getByRole("alert")).toContainText("Escribe tu nombre");
+  await expect(registro).toContainText("fail(400");
+  await app.getByLabel("Tu nombre", { exact: true }).fill("Equipo");
+  await app.getByRole("button", { name: "Pedir", exact: true }).click();
+  await expect(app).toContainText("¡Listo!");
+  await expect(registro).toContainText('cookies.set("nombre", "Equipo")');
+  await expect(page.locator(".cookies")).toContainText("nombre=Equipo");
+  await page.getByRole("button", { name: "Recargar la página" }).click();
+  await expect(app.locator(".saludo")).toContainText("Equipo");
+
+  await page.getByRole("button", { name: "Borrar cookies" }).click();
+  await app.getByRole("link", { name: "Cuenta", exact: true }).click();
+  await expect(registro).toContainText('redirect(303, "/pedido")');
+  await expect(direccion).toHaveValue("/pedido");
+
+  await direccion.fill("/menu/99");
   await page.getByRole("button", { name: "Ir", exact: true }).click();
   await expect(
-    cafeteria.getByRole("heading", { name: "404", exact: true }),
+    app.getByRole("heading", { name: "404", exact: true }),
   ).toBeVisible();
   await expect(page.getByText("4/4 MISIONES")).toBeVisible();
-  await page
-    .getByRole("button", {
-      name: "cafeteria/pedido/+page.server.js",
-      exact: true,
-    })
+
+  await registro
+    .getByRole("button", { name: "menu/[id]/+page.js", exact: true })
     .click();
-  await expect(page.locator(".visor pre")).toContainText(
-    "await request.formData()",
-  );
-  expect(await page.locator(".visor pre code").textContent()).toBe(
-    await readFile("src/routes/cafeteria/pedido/+page.server.js", "utf8"),
-  );
-  await page
-    .getByRole("button", { name: "cafeteria/menu/[id]/+page.js", exact: true })
-    .click();
-  await expect(page.locator(".visor pre")).toContainText("error(404,");
+  const visor = page.locator(".visor pre");
+  await expect(visor).toContainText("error(404,");
+  await expect(visor).toContainText('from "#lib/productos.js"');
+  expect(errores).toEqual([]);
 });
 
 test("las acciones mejoradas validan, guardan y borran una cookie real", async ({
